@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Fest 2026 | Event Registration</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--ink:#14213d;--muted:#5b6578;--line:#dde3ee;--bg:#f4f6fb;--card:#fff;--brand:#2f4bd8;--brand-d:#2339b0;--tint:#eaeffe;--ok:#0e7a4f;--ok-bg:#e3f6ec;--bad:#c2312d;--bad-bg:#fdeceb;--r:14px;--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);font-size:17px;line-height:1.55;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+.topbar{background:var(--ink);color:#fff;padding:12px 24px;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar a{color:#cfd8ff;text-decoration:none}.topbar a:hover{color:#fff;text-decoration:underline}
+.hero{max-width:880px;margin:0 auto;padding:48px 24px 8px}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
+.hero p{color:var(--muted);max-width:60ch}
+.wrap{max-width:880px;margin:0 auto;padding:28px 24px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 1px 2px rgba(20,33,61,.04),0 12px 32px -18px rgba(20,33,61,.25)}
+label,.label{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+input,select{width:100%;padding:12px 14px;font:inherit;color:inherit;background:#fbfcff;border:1.5px solid var(--line);border-radius:10px}
+input:hover,select:hover{border-color:#b9c4dd}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.pill input:focus-visible+span{outline:3px solid #9fb0ff;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;font:600 16px var(--body);color:#fff;background:var(--brand);border:0;border-radius:10px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--brand-d)}.btn.block{width:100%;margin-top:24px}
+.btn.ghost{background:var(--tint);color:var(--brand-d)}.btn.ghost:hover{background:#d9e2fd}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{padding:14px 16px;border-radius:10px;font-weight:600;margin-top:18px}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}.msg.bad{background:var(--bad-bg);color:var(--bad)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:4px}
+input.invalid,select.invalid{border-color:var(--bad)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill{margin:0;font-weight:500;position:relative}
+.pill span{display:block;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:#fbfcff}
+.pill input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--tint);color:var(--brand-d)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--brand-d);font:700 18px var(--head);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+@media(max-width:600px){body{font-size:16px}.card{padding:20px}.hero{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>.form{max-width:520px;margin:0 auto}.summary{list-style:none;margin-top:12px;font-weight:400;color:var(--ink)}.summary li{padding:4px 0}</style>
+</head><body>
+<div class="topbar"><span>Assignment 1 · Question 1</span><a href="../index.html">All assignments</a></div>
+<header class="hero"><h1>College Tech Fest 2026</h1><p>Pick one event, fill in your details, and you're on the list. Registration takes under a minute.</p></header>
+<main class="wrap"><form class="card form" id="registrationForm" novalidate>
+<h2>Register for an event</h2>
+<label for="name">Full name</label><input id="name" autocomplete="name" placeholder="e.g. Priya Singh"><p class="err" id="e-name"></p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@college.edu"><p class="err" id="e-email"></p>
+<label for="mobile">Mobile number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number"><p class="err" id="e-mobile"></p>
+<label for="event">Event</label>
+<select id="event"><option value="">Choose an event</option><option value="Coding Competition">Coding Competition</option><option value="Technical Quiz">Technical Quiz</option><option value="Robotics">Robotics</option></select><p class="err" id="e-event"></p>
+<span class="label">Year of study</span>
+<div class="pills" role="radiogroup" aria-label="Year of study">
+<label class="pill"><input type="radio" name="year" value="1st year"><span>1st year</span></label>
+<label class="pill"><input type="radio" name="year" value="2nd year"><span>2nd year</span></label></div><p class="err" id="e-year"></p>
+<button class="btn block" type="submit">Register now</button>
+<div id="message" role="status" aria-live="polite"></div>
+</form></main>
+<script>
+const form=document.getElementById("registrationForm"),box=document.getElementById("message");
+const rules={
+ name:v=>v.length<2?"Enter your full name.":"",
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"":"Enter a valid email, like you@college.edu.",
+ mobile:v=>/^\d{10}$/.test(v)?"":"Enter a 10-digit mobile number.",
+ event:v=>v?"":"Choose an event."};
+const set=(k,t)=>{document.getElementById("e-"+k).textContent=t;const f=document.getElementById(k);if(f)f.classList.toggle("invalid",!!t)};
+Object.keys(rules).forEach(k=>document.getElementById(k).addEventListener("blur",e=>set(k,rules[k](e.target.value.trim()))));
+form.addEventListener("submit",e=>{
+ e.preventDefault();let ok=true;const data={};
+ for(const k in rules){data[k]=document.getElementById(k).value.trim();const t=rules[k](data[k]);set(k,t);if(t)ok=false}
+ const y=form.querySelector('input[name="year"]:checked');set("year",y?"":"Select your year.");if(!y)ok=false;
+ if(!ok){box.className="msg bad";box.textContent="Fix the highlighted fields and try again.";return}
+ box.className="msg ok";box.innerHTML="";
+ const h=document.createElement("div");h.textContent="You're registered, "+data.name.split(" ")[0]+"!";
+ const ul=document.createElement("ul");ul.className="summary";
+ [data.event+" · "+y.value,"Confirmation sent to "+data.email].forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.append(li)});
+ box.append(h,ul);form.reset();
+});
+</script></body></html>
